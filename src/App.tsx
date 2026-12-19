@@ -338,7 +338,7 @@ export default function App() {
             <div className="lg:col-span-5 space-y-4">
               {PROFILE.portrait && (
                 <div className="flex flex-col sm:flex-row items-center sm:items-stretch gap-5 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#0D1424]/90 backdrop-blur-xl shadow-xl shadow-slate-900/10 dark:shadow-black/40">
-                  <div className="relative shrink-0">
+                  <div className="relative shrink-0 self-start">
                     <div className="p-[2.5px] rounded-2xl bg-gradient-to-tr from-sky-500 via-cyan-400 to-indigo-500 shadow-lg shadow-sky-500/15">
                       <img
                         src={PROFILE.portrait}
@@ -366,21 +366,21 @@ export default function App() {
                         Spillburg Holdings · Risk Technologies
                       </p>
                     </div>
-                    <div className="pt-4 mt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-center sm:justify-start gap-2">
+                    <div className="pt-3 mt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-center sm:justify-start gap-2">
                       <a
                         href={PROFILE.cvUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold whitespace-nowrap bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors"
                       >
-                        <Download className="w-3.5 h-3.5" />
-                        View / Save CV
+                        <Download className="w-3.5 h-3.5 shrink-0" />
+                        CV PDF
                       </a>
                       <a
                         href="#career"
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+                        className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
                       >
-                        Timeline →
+                        Career →
                       </a>
                     </div>
                   </div>
