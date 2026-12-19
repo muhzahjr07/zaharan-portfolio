@@ -1,0 +1,661 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Cpu,
+  Globe,
+  Layers,
+  Mail,
+  MapPin,
+  Menu,
+  Moon,
+  Search,
+  Sun,
+  X,
+} from 'lucide-react';
+import {
+  CAPABILITIES,
+  ORGANIZATIONS,
+  PROFILE,
+  PROJECTS,
+  STACK_GROUPS,
+  type Project,
+  type ProjectCategory,
+} from './data/profile';
+import { HeroTerminal } from './components/HeroTerminal';
+import { ProjectModal } from './components/ProjectModal';
+import { GitHubIcon, LinkedInIcon, YouTubeIcon } from './components/SocialIcons';
+
+const CATEGORIES: ('All' | ProjectCategory)[] = [
+  'All',
+  'Enterprise & Trade',
+  'Systems & Native',
+  'Data & Automation',
+  'Full-Stack',
+];
+
+const NAV_LINKS = [
+  { label: 'Capabilities', href: '#capabilities' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'Work', href: '#organizations' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export default function App() {
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    const saved = window.localStorage.getItem('mz-theme');
+    return saved ? saved === 'dark' : true;
+  });
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) {
+      root.classList.add('dark');
+      window.localStorage.setItem('mz-theme', 'dark');
+    } else {
+      root.classList.remove('dark');
+      window.localStorage.setItem('mz-theme', 'light');
+    }
+  }, [darkMode]);
+
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return PROJECTS.filter((project) => {
+      const matchesCategory = activeCategory === 'All' || project.category === activeCategory;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
+        project.name.toLowerCase().includes(q) ||
+        project.tagline.toLowerCase().includes(q) ||
+        project.summary.toLowerCase().includes(q) ||
+        project.stack.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [activeCategory, searchQuery]);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
+  };
+
+  const renderCapabilityIcon = (icon: 'cpu' | 'globe' | 'layers') => {
+    const cls = 'w-5 h-5 text-sky-600 dark:text-sky-400';
+    if (icon === 'cpu') return <Cpu className={cls} />;
+    if (icon === 'globe') return <Globe className={cls} />;
+    return <Layers className={cls} />;
+  };
+
+  return (
+    <div className="min-h-screen relative overflow-x-clip bg-slate-50 dark:bg-[#070B14] text-slate-900 dark:text-slate-100">
+      {/* Subtle atmospheric background */}
+      <div className="pointer-events-none fixed inset-0 bg-grid-pattern opacity-70 dark:opacity-100" />
+      <div className="pointer-events-none fixed -top-40 right-[-10%] w-[620px] h-[620px] rounded-full bg-sky-500/10 dark:bg-sky-500/12 blur-3xl" />
+      <div className="pointer-events-none fixed top-[35%] left-[-12%] w-[520px] h-[520px] rounded-full bg-indigo-500/10 dark:bg-indigo-500/10 blur-3xl" />
+
+      {/* Sticky Navigation */}
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#070B14]/80 backdrop-blur-xl">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <a href="#top" className="flex items-center gap-3 group">
+            <span className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-900 border border-sky-500/40 flex items-center justify-center font-display font-extrabold text-sm tracking-tight text-white shadow-sm group-hover:border-sky-400 transition-colors">
+              {PROFILE.initials}
+            </span>
+            <div className="leading-tight">
+              <span className="block font-display font-bold text-sm text-slate-900 dark:text-white">
+                {PROFILE.name}
+              </span>
+              <span className="block text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                @{PROFILE.handle}
+              </span>
+            </div>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setDarkMode((prev) => !prev)}
+              aria-label="Toggle color theme"
+              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer"
+            >
+              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <a
+              href="#contact"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 dark:bg-sky-500 hover:bg-slate-800 dark:hover:bg-sky-400 text-white dark:text-slate-950 transition-colors"
+            >
+              Get in Touch
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-label="Toggle navigation menu"
+              className="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] px-4 py-3 space-y-1">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <main id="top" className="relative z-10">
+        {/* Hero Section */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-14">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-xs font-mono text-slate-600 dark:text-slate-300 shadow-xs">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <MapPin className="w-3.5 h-3.5 text-sky-500" />
+                <span>{PROFILE.location}</span>
+                <span className="text-slate-300 dark:text-slate-700">·</span>
+                <span>Risk Tech &amp; Spillburg</span>
+              </div>
+
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-slate-950 dark:text-white">
+                {PROFILE.headline}
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                {PROFILE.bio}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-lg shadow-sky-600/20 transition-all"
+                >
+                  Explore Selected Work
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                  Contact Me
+                </a>
+              </div>
+
+              {/* Social strip */}
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href={PROFILE.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
+                >
+                  <GitHubIcon className="w-3.5 h-3.5" />
+                  GitHub
+                </a>
+                {PROFILE.socials.linkedin && (
+                  <a
+                    href={PROFILE.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-500/40 transition-colors"
+                  >
+                    <LinkedInIcon className="w-3.5 h-3.5" />
+                    LinkedIn
+                  </a>
+                )}
+                <a
+                  href={PROFILE.socials.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-500/40 transition-colors"
+                >
+                  <YouTubeIcon className="w-3.5 h-3.5" />
+                  Risk Technologies
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <HeroTerminal />
+            </div>
+          </div>
+
+          {/* Proof metrics strip */}
+          <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {PROFILE.stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#0D1424]/70 backdrop-blur-sm px-5 py-4"
+              >
+                <div className="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">
+                  {stat.value}
+                </div>
+                <div className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Core Capabilities */}
+        <section id="capabilities" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70">
+          <div className="max-w-2xl mb-10">
+            <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
+              Capabilities
+            </span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+              Full-spectrum engineering, zero hand-offs.
+            </h2>
+            <p className="mt-3 text-slate-600 dark:text-slate-400">
+              Combining infrastructure pragmatism with product craft across native code, enterprise web systems, and automated media workflows.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {CAPABILITIES.map((cap) => (
+              <div
+                key={cap.title}
+                className="group rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#0D1424]/80 p-6 hover:border-sky-500/40 transition-all shadow-xs"
+              >
+                <div className="flex items-center justify-between mb-5">
+                  <span className="text-[11px] font-mono tracking-wider text-slate-400 dark:text-slate-500">
+                    {cap.eyebrow}
+                  </span>
+                  <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
+                    {renderCapabilityIcon(cap.icon)}
+                  </div>
+                </div>
+                <h3 className="font-display text-lg font-bold text-slate-950 dark:text-white">
+                  {cap.title}
+                </h3>
+                <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {cap.description}
+                </p>
+                <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1.5">
+                  {cap.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Selected Projects */}
+        <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div className="max-w-2xl">
+              <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
+                Selected Work
+              </span>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+                Production deployments &amp; open-source systems.
+              </h2>
+              <p className="mt-3 text-slate-600 dark:text-slate-400">
+                Filter by domain or search by stack. Select any project for architecture highlights and live links.
+              </p>
+            </div>
+
+            {/* Search box */}
+            <div className="relative w-full lg:w-72">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Filter by tech or name..."
+                aria-label="Filter projects"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1424] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500"
+              />
+            </div>
+          </div>
+
+          {/* Category filter pills */}
+          <div className="flex flex-wrap items-center gap-2 mb-8">
+            {CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              const count =
+                category === 'All'
+                  ? PROJECTS.length
+                  : PROJECTS.filter((p) => p.category === category).length;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-mono transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-semibold shadow-sm'
+                      : 'border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#0D1424]/70 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                  }`}
+                >
+                  {category} <span className="opacity-65 ml-1">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Project Grid */}
+          {filteredProjects.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center text-slate-500 dark:text-slate-400">
+              No projects matched &ldquo;{searchQuery}&rdquo;. Try clearing your search filter.
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredProjects.map((project) => (
+                <article
+                  key={project.id}
+                  onClick={() => setSelectedProject(project)}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-[#0D1424]/85 p-5 hover:border-sky-500/50 hover:-translate-y-0.5 transition-all cursor-pointer shadow-xs"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-mono text-sky-700 dark:text-sky-400">
+                        {project.category}
+                      </span>
+                      <span
+                        className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                          project.status === 'Production'
+                            ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20'
+                            : project.status === 'Live Demo'
+                            ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20'
+                            : 'bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/20'
+                        }`}
+                      >
+                        {project.status}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-lg font-bold text-slate-950 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                      {project.name}
+                    </h3>
+                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                      {project.tagline}
+                    </p>
+                    <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+                      {project.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-3.5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.stack.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs font-medium">
+                      <span className="text-slate-500 dark:text-slate-400 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                        Architecture details →
+                      </span>
+                      <div className="flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.name} GitHub repository`}
+                          className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors"
+                        >
+                          <GitHubIcon className="w-4 h-4" />
+                        </a>
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 hover:underline"
+                          >
+                            {project.liveLabel ?? 'Live'}
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Technical Stack Matrix */}
+        <section id="stack" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70">
+          <div className="max-w-2xl mb-10">
+            <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
+              Technical Stack
+            </span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+              Pragmatic tools chosen for the problem.
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-5">
+            {STACK_GROUPS.map((group) => (
+              <div
+                key={group.title}
+                className="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#0D1424]/80 p-6"
+              >
+                <div className="mb-4">
+                  <h3 className="font-display text-lg font-bold text-slate-950 dark:text-white">
+                    {group.title}
+                  </h3>
+                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                    {group.subtitle}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Organizations & Engineering Focus */}
+        <section id="organizations" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70">
+          <div className="max-w-2xl mb-10">
+            <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
+              Where I Build
+            </span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+              Active engineering &amp; digital operations.
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {ORGANIZATIONS.map((org) => (
+              <div
+                key={org.name}
+                className="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-[#0D1424]/85 p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="font-display text-xl font-bold text-slate-950 dark:text-white">
+                        {org.name}
+                      </h3>
+                      <p className="text-xs font-mono text-sky-600 dark:text-sky-400 mt-1">
+                        {org.role}
+                      </p>
+                    </div>
+                    {org.link && (
+                      <a
+                        href={org.link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-mono text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-400 transition-colors"
+                      >
+                        {org.link.label}
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                  <p className="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {org.focus}
+                  </p>
+                  <ul className="mt-4 space-y-2">
+                    {org.deliverables.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
+                        <span className="text-sky-500 font-mono mt-0.5">→</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact CTA */}
+        <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20">
+          <div className="relative rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#0E172A] to-slate-950 text-white p-8 sm:p-12 overflow-hidden shadow-2xl">
+            <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-500/20 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl" />
+
+            <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-sky-400">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Let&apos;s Connect
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+                  Have a system, portal, or automation challenge?
+                </h2>
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                  Reach out directly for enterprise platforms, native Android or desktop utilities, IT infrastructure, or collaborative technical builds.
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="font-mono text-sm text-sky-300 hover:text-sky-200 truncate"
+                  >
+                    {PROFILE.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0 cursor-pointer"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <a
+                    href={PROFILE.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/15 border border-white/10 text-slate-100 transition-colors"
+                  >
+                    <GitHubIcon className="w-4 h-4" />
+                    GitHub
+                  </a>
+                  {PROFILE.socials.linkedin && (
+                    <a
+                      href={PROFILE.socials.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/15 border border-white/10 text-slate-100 transition-colors"
+                    >
+                      <LinkedInIcon className="w-4 h-4 text-sky-400" />
+                      LinkedIn
+                    </a>
+                  )}
+                  <a
+                    href={PROFILE.socials.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/15 border border-white/10 text-slate-100 transition-colors"
+                  >
+                    <YouTubeIcon className="w-4 h-4 text-rose-400" />
+                    YouTube
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Minimal Footer */}
+      <footer className="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-[#070B14]/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+          <span>
+            © {new Date().getFullYear()} {PROFILE.name} · Built in {PROFILE.location}
+          </span>
+          <span>React · TypeScript · Tailwind · Deployed on Render</span>
+        </div>
+      </footer>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+    </div>
+  );
+}
