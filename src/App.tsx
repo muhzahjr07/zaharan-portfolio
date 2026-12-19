@@ -2,10 +2,17 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
+  Briefcase,
   Check,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Cpu,
+  Download,
   Globe,
+  GraduationCap,
+  Languages,
   Layers,
   Mail,
   MapPin,
@@ -18,6 +25,9 @@ import {
 } from 'lucide-react';
 import {
   CAPABILITIES,
+  CERTIFICATIONS,
+  EDUCATION,
+  EXPERIENCE,
   ORGANIZATIONS,
   PROFILE,
   PROJECTS,
@@ -27,7 +37,13 @@ import {
 } from './data/profile';
 import { HeroTerminal } from './components/HeroTerminal';
 import { ProjectModal } from './components/ProjectModal';
-import { GitHubIcon, LinkedInIcon, YouTubeIcon } from './components/SocialIcons';
+import {
+  GitHubIcon,
+  GooglePlayIcon,
+  LinkedInIcon,
+  WhatsAppIcon,
+  YouTubeIcon,
+} from './components/SocialIcons';
 
 const CATEGORIES: ('All' | ProjectCategory)[] = [
   'All',
@@ -40,8 +56,8 @@ const CATEGORIES: ('All' | ProjectCategory)[] = [
 const NAV_LINKS = [
   { label: 'Capabilities', href: '#capabilities' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Career', href: '#career' },
   { label: 'Stack', href: '#stack' },
-  { label: 'Work', href: '#organizations' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -55,6 +71,7 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [showEarlierRoles, setShowEarlierRoles] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
@@ -83,6 +100,11 @@ export default function App() {
       );
     });
   }, [activeCategory, searchQuery]);
+
+  const visibleExperience = useMemo(
+    () => (showEarlierRoles ? EXPERIENCE : EXPERIENCE.filter((e) => !e.earlier)),
+    [showEarlierRoles]
+  );
 
   const handleCopyEmail = async () => {
     try {
@@ -165,6 +187,14 @@ export default function App() {
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <a
+              href={PROFILE.cvUrl}
+              download="Muhammad-Zaharan-CV.pdf"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-100 hover:border-sky-500/50 transition-colors"
+            >
+              <Download className="w-3.5 h-3.5 text-sky-500" />
+              CV
+            </a>
+            <a
               href="#contact"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 dark:bg-sky-500 hover:bg-slate-800 dark:hover:bg-sky-400 text-white dark:text-slate-950 transition-colors"
             >
@@ -195,24 +225,33 @@ export default function App() {
                 {item.label}
               </a>
             ))}
+            <a
+              href={PROFILE.cvUrl}
+              download="Muhammad-Zaharan-CV.pdf"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-sky-600 dark:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >
+              <Download className="w-4 h-4" />
+              Download CV (PDF)
+            </a>
           </div>
         )}
       </header>
 
       <main id="top" className="relative z-10">
         {/* Hero Section */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-14">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-xs font-mono text-slate-600 dark:text-slate-300 shadow-xs">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-14">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 items-start">
+            <div className="lg:col-span-7 space-y-6 pt-1">
+              <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-xs font-mono text-slate-600 dark:text-slate-300 shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <MapPin className="w-3.5 h-3.5 text-sky-500" />
                 <span>{PROFILE.location}</span>
                 <span className="text-slate-300 dark:text-slate-700">·</span>
-                <span>Risk Tech &amp; Spillburg</span>
+                <span>Spillburg Holdings &amp; Risk Tech</span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-slate-950 dark:text-white">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.08] text-slate-950 dark:text-white">
                 {PROFILE.headline}
               </h1>
 
@@ -229,16 +268,26 @@ export default function App() {
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 transition-colors"
+                  href={PROFILE.cvUrl}
+                  download="Muhammad-Zaharan-CV.pdf"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 transition-colors"
                 >
-                  <Mail className="w-4 h-4" />
-                  Contact Me
+                  <Download className="w-4 h-4" />
+                  Download CV
+                </a>
+                <a
+                  href={PROFILE.socials.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-emerald-500/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  WhatsApp
                 </a>
               </div>
 
-              {/* Social strip */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              {/* Social & direct strip */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-2">
                 <a
                   href={PROFILE.socials.github}
                   target="_blank"
@@ -248,17 +297,15 @@ export default function App() {
                   <GitHubIcon className="w-3.5 h-3.5" />
                   GitHub
                 </a>
-                {PROFILE.socials.linkedin && (
-                  <a
-                    href={PROFILE.socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-500/40 transition-colors"
-                  >
-                    <LinkedInIcon className="w-3.5 h-3.5" />
-                    LinkedIn
-                  </a>
-                )}
+                <a
+                  href={PROFILE.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-500/40 transition-colors"
+                >
+                  <LinkedInIcon className="w-3.5 h-3.5" />
+                  LinkedIn
+                </a>
                 <a
                   href={PROFILE.phoneHref}
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"
@@ -273,36 +320,68 @@ export default function App() {
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-500/40 transition-colors"
                 >
                   <YouTubeIcon className="w-3.5 h-3.5" />
-                  Risk Technologies
+                  YouTube
+                </a>
+                <a
+                  href={PROFILE.socials.googlePlay}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:border-teal-500/40 transition-colors"
+                >
+                  <GooglePlayIcon className="w-3.5 h-3.5" />
+                  Google Play
                 </a>
               </div>
             </div>
 
+            {/* Right column: Larger Executive Portrait Card + Interactive Terminal */}
             <div className="lg:col-span-5 space-y-4">
               {PROFILE.portrait && (
-                <div className="flex items-center gap-4 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#0D1424]/90 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/30">
+                <div className="flex flex-col sm:flex-row items-center sm:items-stretch gap-5 p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#0D1424]/90 backdrop-blur-xl shadow-xl shadow-slate-900/10 dark:shadow-black/40">
                   <div className="relative shrink-0">
-                    <div className="p-[2px] rounded-2xl bg-gradient-to-tr from-sky-500 via-cyan-400 to-indigo-500">
+                    <div className="p-[2.5px] rounded-2xl bg-gradient-to-tr from-sky-500 via-cyan-400 to-indigo-500 shadow-lg shadow-sky-500/15">
                       <img
                         src={PROFILE.portrait}
                         alt={`${PROFILE.name} portrait`}
-                        className="w-24 h-24 rounded-[14px] object-cover object-[50%_16%] bg-slate-900 block"
+                        className="w-40 h-52 sm:w-44 sm:h-56 rounded-[14px] object-cover object-[50%_15%] bg-slate-900 block"
                       />
                     </div>
                     <span
-                      title="Colombo, Sri Lanka"
-                      className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0D1424]"
+                      title="Available for Collaboration · Colombo, Sri Lanka"
+                      className="absolute -bottom-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0D1424]"
                     />
                   </div>
-                  <div className="min-w-0">
-                    <div className="font-display font-bold text-base text-slate-950 dark:text-white truncate">
-                      {PROFILE.name}
+                  <div className="flex flex-col justify-between text-center sm:text-left min-w-0 flex-1 py-0.5">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+                        ITOps &amp; Software Engineer
+                      </span>
+                      <div className="font-display font-extrabold text-xl text-slate-950 dark:text-white mt-2 leading-tight">
+                        {PROFILE.name}
+                      </div>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                        {PROFILE.degreeLine}
+                      </p>
+                      <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-2">
+                        Spillburg Holdings · Risk Technologies
+                      </p>
                     </div>
-                    <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-snug">
-                      ITOps · Systems · Full-Stack &amp; Android Engineer
-                    </div>
-                    <div className="text-[11px] font-mono text-sky-600 dark:text-sky-400 mt-1.5 truncate">
-                      Risk Technologies · Spillburg Holdings
+                    <div className="pt-4 mt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-center sm:justify-start gap-2">
+                      <a
+                        href={PROFILE.cvUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        View / Save CV
+                      </a>
+                      <a
+                        href="#career"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+                      >
+                        Timeline →
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -312,7 +391,7 @@ export default function App() {
           </div>
 
           {/* Proof metrics strip */}
-          <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
             {PROFILE.stats.map((stat) => (
               <div
                 key={stat.label}
@@ -330,7 +409,10 @@ export default function App() {
         </section>
 
         {/* Core Capabilities */}
-        <section id="capabilities" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70">
+        <section
+          id="capabilities"
+          className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70"
+        >
           <div className="max-w-2xl mb-10">
             <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
               Capabilities
@@ -379,7 +461,10 @@ export default function App() {
         </section>
 
         {/* Selected Projects */}
-        <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70">
+        <section
+          id="projects"
+          className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70"
+        >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
             <div className="max-w-2xl">
               <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
@@ -389,7 +474,7 @@ export default function App() {
                 Production deployments &amp; open-source systems.
               </h2>
               <p className="mt-3 text-slate-600 dark:text-slate-400">
-                Filter by domain or search by stack. Select any project for architecture highlights and live links.
+                All {PROJECTS.length} public software projects across enterprise web, native Android/desktop, and automation. Select any card for architecture highlights.
               </p>
             </div>
 
@@ -548,8 +633,196 @@ export default function App() {
           )}
         </section>
 
+        {/* Career, Education & Certifications */}
+        <section
+          id="career"
+          className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
+                Career &amp; Education
+              </span>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+                Experience, academic track &amp; credentials.
+              </h2>
+              <p className="mt-3 text-slate-600 dark:text-slate-400">
+                Spanning enterprise ITOps across 300+ users and 13+ corporate clients, remote Canadian operations, Qatar data analytics, and Computer Science &amp; AI honours study.
+              </p>
+            </div>
+            <a
+              href={PROFILE.cvUrl}
+              download="Muhammad-Zaharan-CV.pdf"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors shrink-0 self-start sm:self-auto"
+            >
+              <Download className="w-4 h-4" />
+              Download Full CV (PDF)
+            </a>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            {/* Left: Work Experience Timeline */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                <Briefcase className="w-4 h-4 text-sky-500" />
+                <span>Work Experience</span>
+              </div>
+
+              <div className="relative pl-6 border-l border-slate-200 dark:border-slate-800 space-y-5">
+                {visibleExperience.map((item) => (
+                  <div
+                    key={`${item.company}-${item.period}`}
+                    className="relative rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-[#0D1424]/85 p-5 shadow-xs"
+                  >
+                    <span
+                      className={`absolute -left-[31px] top-6 w-3 h-3 rounded-full border-2 border-slate-50 dark:border-[#070B14] ${
+                        item.current ? 'bg-emerald-500 ring-4 ring-emerald-500/20' : 'bg-sky-500'
+                      }`}
+                    />
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h3 className="font-display font-bold text-base text-slate-950 dark:text-white">
+                          {item.role}
+                        </h3>
+                        <p className="text-sm font-medium text-sky-600 dark:text-sky-400 mt-0.5">
+                          {item.company}
+                        </p>
+                      </div>
+                      <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 shrink-0">
+                        {item.period}
+                      </span>
+                    </div>
+                    <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1.5">
+                      {item.location} · {item.type}
+                    </p>
+                    <ul className="mt-3.5 space-y-1.5">
+                      {item.highlights.map((h) => (
+                        <li
+                          key={h}
+                          className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+                        >
+                          <span className="text-sky-500 font-mono mt-0.5">▸</span>
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowEarlierRoles((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#0D1424]/70 text-slate-600 dark:text-slate-300 hover:border-sky-500/40 hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer"
+              >
+                {showEarlierRoles ? (
+                  <>
+                    <ChevronUp className="w-4 h-4" />
+                    Hide earlier roles (2015–2019)
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="w-4 h-4" />
+                    Show earlier roles (Qatar &amp; Kandy, 2015–2019)
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* Right: Education, Certifications & Languages */}
+            <div className="lg:col-span-5 space-y-6">
+              {/* Education */}
+              <div>
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                  <GraduationCap className="w-4 h-4 text-sky-500" />
+                  <span>Education</span>
+                </div>
+                <div className="space-y-3">
+                  {EDUCATION.map((edu) => (
+                    <div
+                      key={`${edu.degree}-${edu.period}`}
+                      className="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-[#0D1424]/85 p-4"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-display font-bold text-sm text-slate-950 dark:text-white leading-snug">
+                          {edu.degree}
+                        </h3>
+                        {edu.grade && (
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 shrink-0">
+                            {edu.grade}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs font-medium text-sky-600 dark:text-sky-400 mt-1">
+                        {edu.institution}
+                      </p>
+                      <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                        {edu.period}
+                      </p>
+                      {edu.details && (
+                        <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                          {edu.details}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Certifications */}
+              <div>
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                  <Award className="w-4 h-4 text-sky-500" />
+                  <span>Licenses &amp; Certifications</span>
+                </div>
+                <div className="space-y-2.5">
+                  {CERTIFICATIONS.map((cert) => (
+                    <div
+                      key={cert.credentialId}
+                      className="rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#0D1424]/80 px-4 py-3 flex items-start justify-between gap-3"
+                    >
+                      <div>
+                        <div className="font-display font-bold text-sm text-slate-900 dark:text-white leading-snug">
+                          {cert.name}
+                        </div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                          {cert.issuer} · {cert.issued}
+                        </div>
+                      </div>
+                      <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 shrink-0">
+                        ID: {cert.credentialId}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Languages */}
+              <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#0D1424]/80 p-4">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                  <Languages className="w-4 h-4 text-sky-500" />
+                  <span>Languages</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {PROFILE.languages.map((lang) => (
+                    <span
+                      key={lang}
+                      className="px-3 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800"
+                    >
+                      {lang}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Technical Stack Matrix */}
-        <section id="stack" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70">
+        <section
+          id="stack"
+          className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70"
+        >
           <div className="max-w-2xl mb-10">
             <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
               Technical Stack
@@ -588,14 +861,17 @@ export default function App() {
           </div>
         </section>
 
-        {/* Organizations & Engineering Focus */}
-        <section id="organizations" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70">
+        {/* Organizations & Active Ventures */}
+        <section
+          id="organizations"
+          className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/70 dark:border-slate-800/70"
+        >
           <div className="max-w-2xl mb-10">
             <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
-              Where I Build
+              Active Ventures
             </span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
-              Active engineering &amp; digital operations.
+              Where I build today.
             </h2>
           </div>
 
@@ -651,7 +927,7 @@ export default function App() {
             <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl" />
 
             <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4">
+              <div className="lg:col-span-6 space-y-4">
                 <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-sky-400">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   Let&apos;s Connect
@@ -660,11 +936,30 @@ export default function App() {
                   Have a system, portal, or automation challenge?
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
-                  Reach out directly for enterprise platforms, native Android or desktop utilities, IT infrastructure, or collaborative technical builds.
+                  Reach out directly via WhatsApp, phone, or email for enterprise platforms, native Android or desktop utilities, IT infrastructure, or collaborative technical builds.
                 </p>
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <a
+                    href={PROFILE.socials.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-colors"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" />
+                    Message on WhatsApp
+                  </a>
+                  <a
+                    href={PROFILE.cvUrl}
+                    download="Muhammad-Zaharan-CV.pdf"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download CV
+                  </a>
+                </div>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col gap-3">
+              <div className="lg:col-span-6 flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10">
                   <a
                     href={`mailto:${PROFILE.email}`}
@@ -698,7 +993,7 @@ export default function App() {
                     className="inline-flex items-center gap-2 font-mono text-sm text-emerald-300 hover:text-emerald-200 truncate"
                   >
                     <Phone className="w-4 h-4 shrink-0 text-emerald-400" />
-                    <span className="truncate">{PROFILE.phone}</span>
+                    <span className="truncate">{PROFILE.phone} (Call / WhatsApp)</span>
                   </a>
                   <button
                     type="button"
@@ -719,35 +1014,42 @@ export default function App() {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   <a
                     href={PROFILE.socials.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/15 border border-white/10 text-slate-100 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/15 border border-white/10 text-slate-100 transition-colors"
                   >
                     <GitHubIcon className="w-4 h-4" />
                     GitHub
                   </a>
-                  {PROFILE.socials.linkedin && (
-                    <a
-                      href={PROFILE.socials.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/15 border border-white/10 text-slate-100 transition-colors"
-                    >
-                      <LinkedInIcon className="w-4 h-4 text-sky-400" />
-                      LinkedIn
-                    </a>
-                  )}
+                  <a
+                    href={PROFILE.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/15 border border-white/10 text-slate-100 transition-colors"
+                  >
+                    <LinkedInIcon className="w-4 h-4 text-sky-400" />
+                    LinkedIn
+                  </a>
                   <a
                     href={PROFILE.socials.youtube}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/15 border border-white/10 text-slate-100 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/15 border border-white/10 text-slate-100 transition-colors"
                   >
                     <YouTubeIcon className="w-4 h-4 text-rose-400" />
                     YouTube
+                  </a>
+                  <a
+                    href={PROFILE.socials.googlePlay}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/15 border border-white/10 text-slate-100 transition-colors"
+                  >
+                    <GooglePlayIcon className="w-4 h-4 text-teal-400" />
+                    Play Store
                   </a>
                 </div>
               </div>

@@ -42,28 +42,59 @@ export interface OrganizationHighlight {
   link?: { label: string; url: string };
 }
 
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  type: string;
+  highlights: string[];
+  current?: boolean;
+  earlier?: boolean;
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  period: string;
+  grade?: string;
+  details?: string;
+}
+
+export interface CertificationItem {
+  name: string;
+  issuer: string;
+  issued: string;
+  credentialId: string;
+}
+
 export const PROFILE = {
   name: 'Muhammad Zaharan',
   handle: 'muhzahjr07',
   initials: 'MZ',
   location: 'Colombo, Sri Lanka',
+  degreeLine: 'BSc (Hons) Computer Science & Artificial Intelligence',
   headline: 'Engineering practical systems from metal to browser.',
   roleLine: 'ITOps & Systems Engineer · Full-Stack & Android Developer · Automation & Brand Designer',
-  bio: 'Systems-minded engineer and builder designing and shipping production software across Risk Technologies and Spillburg Holdings. I work end-to-end—bridging IT infrastructure, native desktop & Android utilities, zero-bloat enterprise web platforms, and automated data & media pipelines.',
+  bio: 'Versatile ITOps Engineer and software builder with 4+ years of production infrastructure, cloud, security, and full-stack delivery experience. Currently pursuing BSc (Hons) Computer Science & AI while driving technology and operations across Spillburg Holdings and Risk Technologies.',
   email: 'frm.zaharan.jr@gmail.com',
   phone: '+94 77 887 2129',
   phoneHref: 'tel:+94778872129',
   portrait: '/portrait.jpg',
+  cvUrl: '/Muhammad-Zaharan-CV.pdf',
   socials: {
     github: 'https://github.com/muhzahjr07',
     youtube: 'https://www.youtube.com/@risktechnologies',
     linkedin: 'https://www.linkedin.com/in/muhzahjr/',
+    whatsapp: 'https://wa.me/94778872129',
+    googlePlay: 'https://play.google.com/store/apps/developer?id=Risk+Technologies',
   },
+  languages: ['English', 'Sinhala', 'Tamil'],
   stats: [
+    { value: '4+ Yrs', label: 'ITOps & Engineering' },
     { value: '25', label: 'Public Repositories' },
     { value: '23', label: 'Showcased Projects' },
-    { value: '12+', label: 'Live Deployments' },
-    { value: '360°', label: 'Infra → Native → Web' },
+    { value: '13+', label: 'Enterprise Clients Managed' },
   ],
 };
 
@@ -162,6 +193,7 @@ export const PROJECTS: Project[] = [
     category: 'Enterprise & Trade',
     status: 'Live Demo',
     featured: true,
+    screenshot: '/screenshots/sslanka.jpg',
     stack: ['TypeScript', 'React', 'Gemini API', 'WhatsApp Integration'],
     summary:
       'Modern IT solutions portal and hardware catalog for Smart Solutions Lanka Pvt Ltd, combining localized inventory browsing, Gemini AI product assistance, and direct WhatsApp ordering.',
@@ -551,14 +583,187 @@ export const STACK_GROUPS: StackGroup[] = [
     items: ['Android SDK', 'Jetpack Compose', 'Accessibility & Services', 'Flutter', 'React', 'Vite', 'Tailwind CSS', 'PySide6 / Qt'],
   },
   {
-    title: 'Backend, Data & Infrastructure',
-    subtitle: 'APIs, persistence, SysAdmin & NetOps',
-    items: ['ASP.NET Core', 'Node.js & Socket.io', 'Firebase / FCM', 'SQLite & MySQL', 'Linux SysAdmin', 'Windows ITOps', 'LAN / UDP / DNS Networking', 'Render & cPanel'],
+    title: 'Backend, Cloud & Infrastructure',
+    subtitle: 'APIs, observability, security, SysAdmin & NetOps',
+    items: [
+      'Windows Server & AD',
+      'Linux SysAdmin',
+      'Palo Alto & GlobalProtect VPN',
+      'Cisco Switching & Wi-Fi',
+      'AWS & Microsoft Azure',
+      'Prometheus & Grafana',
+      'VMware & Hyper-V',
+      'Synology NAS & Dell iDRAC',
+      'Office 365 & Google Workspace',
+      'ASP.NET Core & Node.js',
+      'Firebase / FCM',
+      'SQLite & MySQL',
+      'ISO 27001 Practices',
+    ],
   },
   {
     title: 'AI, Media & Design Systems',
     subtitle: 'Generative workflows, video & print',
     items: ['Gemini API', 'FFmpeg', 'HyperFrames', 'Whisper & Edge TTS', 'Direct-OOXML', 'Figma', '300 DPI Print & Identity'],
+  },
+];
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    role: 'Business Development & Operations Executive',
+    company: 'Spillburg Holdings (Private) Limited',
+    period: 'Sep 2026 – Present',
+    location: 'Colombo, Sri Lanka · On-site',
+    type: 'Full-time',
+    current: true,
+    highlights: [
+      'Driving group operations, digital systems, and executive client engagement across Spillburg Holdings, Destination Consultancy, Corporate Services, and Logistics 1.',
+      'Engineered and deployed zero-dependency corporate hubs, freight RFQ platforms, SLFBC bilateral trade portals, and automated statutory/media workflows.',
+    ],
+  },
+  {
+    role: 'Founder & Lead Builder',
+    company: 'Risk Technologies (Pvt) Ltd.',
+    period: 'Nov 2024 – Present',
+    location: 'Colombo, Sri Lanka · Hybrid',
+    type: 'Self-employed',
+    current: true,
+    highlights: [
+      'Published native Android utilities on Google Play Store (Risk Technologies) alongside cross-platform Rust/Flutter and Python desktop tools.',
+      'Delivering international client projects across web & mobile engineering, IT auditing, workflow automation, graphic design, and infrastructure troubleshooting.',
+    ],
+  },
+  {
+    role: 'IT Administrator | System Engineer',
+    company: 'Smart Solutions Lanka (Pvt) Ltd.',
+    period: 'Apr 2024 – Aug 2026',
+    location: 'Maradana / Colombo, Sri Lanka · Hybrid',
+    type: 'Full-time',
+    highlights: [
+      'Managed end-to-end IT Operations, Cloud Operations, and Security Operations across 13+ enterprise clients.',
+      'Clients supported include Spillburg Holdings, The College of Surgeons of Sri Lanka, The Manhattan Fish Market, Nara Thai Cuisine, MINIGOOD, Global Dining, Mahinda Vidyalaya, Rigor Consulting, and Transtrade International.',
+    ],
+  },
+  {
+    role: 'IT Administrator | Network & System Engineer',
+    company: 'Invencis Corporation Ltd.',
+    period: 'Apr 2025 – Jun 2025',
+    location: 'Colombo, Sri Lanka · Hybrid',
+    type: 'Full-time',
+    highlights: [
+      'Led AI workflow integration into internal company systems and programmed the internal company knowledge panel.',
+      'Managed cloud & network infrastructure, IT asset procurement, official brand artworks, and company web development.',
+    ],
+  },
+  {
+    role: 'Virtual Operations Assistant',
+    company: 'Green Freight Assessments · Ministry of Natural Resources of Canada (NRCan)',
+    period: 'Nov 2024 – Feb 2025',
+    location: 'Canada · Remote',
+    type: 'Contract',
+    highlights: [
+      'Assessed eligible fleet retrofits, calculated Canadian government grant eligibility, and compiled compliance assessment packages for government review.',
+      'Built structured Excel operational dashboards, memos, and daily executive status reports.',
+    ],
+  },
+  {
+    role: 'Associate System & Network Engineer',
+    company: 'PragICTS (Pvt) Ltd. → The Concept Store (Asian Group of Companies)',
+    period: 'Mar 2024 – Jun 2024',
+    location: 'Rajagiriya / Kotahena, Colombo',
+    type: 'Full-time',
+    highlights: [
+      'Managed enterprise IT infrastructure supporting 300+ users across 7+ islandwide branches (plus Authencities Sri Lanka & EPIRIC Supply Chain Solutions).',
+      'Administered Palo Alto firewalls, GlobalProtect VPN, BitDefender, AWS, Azure, Office 365, Google Workspace, Dynamics NAV ERP, Egnyte, Synology NAS, Dell iDRAC, and Cisco switches/APs.',
+      'Built the Sentinel network monitoring platform using customized Prometheus and Grafana dashboards.',
+    ],
+  },
+  {
+    role: 'Survey Researcher | Data Analyst',
+    company: 'Crown Consult · Ministry of Transport & Communications',
+    period: 'Dec 2018 – Apr 2019',
+    location: 'Doha, Qatar · On-site',
+    type: 'Full-time',
+    earlier: true,
+    highlights: [
+      'Conducted public transport & highway traffic field analytics reporting to Qatar’s Ministry of Transport and Communications.',
+      'Collaborated in a multinational team communicating across English, Hindi, and Arabic.',
+    ],
+  },
+  {
+    role: 'IT Administrator, Accounts Asst. & Graphics Designer',
+    company: 'Mr. Print (Pvt) Ltd. & KatWalk (Pvt) Ltd.',
+    period: 'Jan 2015 – Dec 2018',
+    location: 'Kandy, Sri Lanka · On-site',
+    type: 'Full-time',
+    earlier: true,
+    highlights: [
+      'Managed office networks, server security, IT hardware procurement, POS systems, and daily financial reconciliations.',
+      'Produced commercial graphic design, print production layouts, video editing, and web/social media assets.',
+    ],
+  },
+];
+
+export const EDUCATION: EducationItem[] = [
+  {
+    degree: 'BSc (Hons) Computer Science & Artificial Intelligence',
+    institution: 'Cardiff Metropolitan University',
+    period: 'Nov 2026 – May 2028',
+    details: 'Undergraduate honours degree specializing in Computer Science & AI.',
+  },
+  {
+    degree: 'Higher National Diploma in Computing & Software Engineering',
+    institution: 'Cardiff Metropolitan University',
+    period: 'Feb 2024 – Mar 2026',
+    grade: 'Merit',
+    details: 'Data Structures & Algorithms, OOP, Mobile & Web Development, Service-Oriented Computing, Computer Networks, Databases & Business Analytics.',
+  },
+  {
+    degree: 'Advanced Certificate in Engineering Technology',
+    institution: 'ICBT Campus · Colombo',
+    period: 'May 2023 – Mar 2024',
+    grade: 'Distinction',
+    details: 'Engineering Mathematics, Physics, ICT for Engineers, Innovation & Technical Drawing.',
+  },
+  {
+    degree: 'Diploma in Information Technology & English',
+    institution: 'Pearson College London',
+    period: 'Jan 2017 – Oct 2018',
+    grade: 'Distinction',
+    details: 'Programming, Web Design, Graphic Design, Hardware & Networking, and MS Office.',
+  },
+  {
+    degree: 'G.C.E. Advanced Level (Physical Science) & Ordinary Level',
+    institution: "St. Sylvester's College & Wesswood College · Kandy",
+    period: '2014 – 2018',
+    details: 'Combined Mathematics, Physics, and ICT (A/L) · 4A, 3C, 2S (O/L).',
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    name: 'Webflow 101 Certification',
+    issuer: 'Webflow',
+    issued: 'Feb 2025',
+    credentialId: '565010',
+  },
+  {
+    name: 'The Bits and Bytes of Computer Networking',
+    issuer: 'Google (Coursera)',
+    issued: 'Sep 2024',
+    credentialId: 'CETZG9MWRQ0S',
+  },
+  {
+    name: 'Google AI Essentials',
+    issuer: 'Google (Coursera)',
+    issued: 'Jul 2024',
+    credentialId: 'F8NUNPSGN38B',
+  },
+  {
+    name: 'Technical Support Fundamentals',
+    issuer: 'Google (Coursera)',
+    issued: 'Jul 2024',
+    credentialId: 'TRJ4KFGD9CME',
   },
 ];
 
