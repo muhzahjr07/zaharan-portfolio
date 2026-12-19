@@ -87,11 +87,11 @@ export const HeroTerminal: React.FC = () => {
               <span className="text-[11px] text-slate-400">PWA · SQLite</span>
             </div>
             <div className="flex items-center justify-between text-slate-700 dark:text-slate-200">
-              <span><span className="text-emerald-500 mr-2">●</span>slfbc.lk</span>
+              <span><span className="text-emerald-500 mr-2">●</span>slfbc-portal.onrender.com</span>
               <span className="text-[11px] text-slate-400">PHP 8 MVC</span>
             </div>
             <div className="flex items-center justify-between text-slate-700 dark:text-slate-200">
-              <span><span className="text-emerald-500 mr-2">●</span>spillburglogistics1.com</span>
+              <span><span className="text-emerald-500 mr-2">●</span>spillburg-logistics1.onrender.com</span>
               <span className="text-[11px] text-slate-400">RFQ · PDO</span>
             </div>
             <div className="flex items-center justify-between text-slate-700 dark:text-slate-200">
