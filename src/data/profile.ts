@@ -51,6 +51,8 @@ export const PROFILE = {
   roleLine: 'ITOps & Systems Engineer · Full-Stack & Android Developer · Automation & Brand Designer',
   bio: 'Systems-minded engineer and builder designing and shipping production software across Risk Technologies and Spillburg Holdings. I work end-to-end—bridging IT infrastructure, native desktop & Android utilities, zero-bloat enterprise web platforms, and automated data & media pipelines.',
   email: 'frm.zaharan.jr@gmail.com',
+  phone: '+94 77 887 2129',
+  phoneHref: 'tel:+94778872129',
   portrait: '/portrait.jpg',
   socials: {
     github: 'https://github.com/muhzahjr07',

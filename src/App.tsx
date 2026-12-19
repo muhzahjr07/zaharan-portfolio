@@ -11,6 +11,7 @@ import {
   MapPin,
   Menu,
   Moon,
+  Phone,
   Search,
   Sun,
   X,
@@ -55,6 +56,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -89,6 +91,16 @@ export default function App() {
       window.setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
       window.location.href = `mailto:${PROFILE.email}`;
+    }
+  };
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.phone);
+      setCopiedPhone(true);
+      window.setTimeout(() => setCopiedPhone(false), 2200);
+    } catch {
+      window.location.href = PROFILE.phoneHref;
     }
   };
 
@@ -247,6 +259,13 @@ export default function App() {
                     LinkedIn
                   </a>
                 )}
+                <a
+                  href={PROFILE.phoneHref}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  {PROFILE.phone}
+                </a>
                 <a
                   href={PROFILE.socials.youtube}
                   target="_blank"
@@ -649,9 +668,10 @@ export default function App() {
                 <div className="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="font-mono text-sm text-sky-300 hover:text-sky-200 truncate"
+                    className="inline-flex items-center gap-2 font-mono text-sm text-sky-300 hover:text-sky-200 truncate"
                   >
-                    {PROFILE.email}
+                    <Mail className="w-4 h-4 shrink-0 text-sky-400" />
+                    <span className="truncate">{PROFILE.email}</span>
                   </a>
                   <button
                     type="button"
@@ -659,6 +679,33 @@ export default function App() {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0 cursor-pointer"
                   >
                     {copiedEmail ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10">
+                  <a
+                    href={PROFILE.phoneHref}
+                    className="inline-flex items-center gap-2 font-mono text-sm text-emerald-300 hover:text-emerald-200 truncate"
+                  >
+                    <Phone className="w-4 h-4 shrink-0 text-emerald-400" />
+                    <span className="truncate">{PROFILE.phone}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyPhone}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0 cursor-pointer"
+                  >
+                    {copiedPhone ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-400" />
                         Copied
