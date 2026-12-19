@@ -110,9 +110,17 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#070B14]/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <a href="#top" className="flex items-center gap-3 group">
-            <span className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-900 border border-sky-500/40 flex items-center justify-center font-display font-extrabold text-sm tracking-tight text-white shadow-sm group-hover:border-sky-400 transition-colors">
-              {PROFILE.initials}
-            </span>
+            {PROFILE.portrait ? (
+              <img
+                src={PROFILE.portrait}
+                alt={PROFILE.name}
+                className="w-9 h-9 rounded-xl object-cover object-[50%_16%] border border-sky-500/40 shadow-sm group-hover:border-sky-400 transition-colors"
+              />
+            ) : (
+              <span className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-900 border border-sky-500/40 flex items-center justify-center font-display font-extrabold text-sm tracking-tight text-white shadow-sm group-hover:border-sky-400 transition-colors">
+                {PROFILE.initials}
+              </span>
+            )}
             <div className="leading-tight">
               <span className="block font-display font-bold text-sm text-slate-900 dark:text-white">
                 {PROFILE.name}
@@ -251,7 +259,35 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 space-y-4">
+              {PROFILE.portrait && (
+                <div className="flex items-center gap-4 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#0D1424]/90 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/30">
+                  <div className="relative shrink-0">
+                    <div className="p-[2px] rounded-2xl bg-gradient-to-tr from-sky-500 via-cyan-400 to-indigo-500">
+                      <img
+                        src={PROFILE.portrait}
+                        alt={`${PROFILE.name} portrait`}
+                        className="w-24 h-24 rounded-[14px] object-cover object-[50%_16%] bg-slate-900 block"
+                      />
+                    </div>
+                    <span
+                      title="Colombo, Sri Lanka"
+                      className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0D1424]"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-display font-bold text-base text-slate-950 dark:text-white truncate">
+                      {PROFILE.name}
+                    </div>
+                    <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-snug">
+                      ITOps · Systems · Full-Stack &amp; Android Engineer
+                    </div>
+                    <div className="text-[11px] font-mono text-sky-600 dark:text-sky-400 mt-1.5 truncate">
+                      Risk Technologies · Spillburg Holdings
+                    </div>
+                  </div>
+                </div>
+              )}
               <HeroTerminal />
             </div>
           </div>
@@ -383,43 +419,71 @@ export default function App() {
               No projects matched &ldquo;{searchQuery}&rdquo;. Try clearing your search filter.
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
                   onClick={() => setSelectedProject(project)}
-                  className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-[#0D1424]/85 p-5 hover:border-sky-500/50 hover:-translate-y-0.5 transition-all cursor-pointer shadow-xs"
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-[#0D1424]/85 overflow-hidden hover:border-sky-500/50 hover:-translate-y-0.5 transition-all cursor-pointer shadow-xs"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[11px] font-mono text-sky-700 dark:text-sky-400">
-                        {project.category}
-                      </span>
+                    {/* Visual Preview Header */}
+                    <div className="relative aspect-16/10 w-full overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-950">
+                      {project.screenshot ? (
+                        <img
+                          src={project.screenshot}
+                          alt={`${project.name} preview`}
+                          loading="lazy"
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-slate-900 via-[#0E172A] to-sky-950/80 p-5 flex flex-col justify-between">
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-2.5 h-2.5 rounded-full bg-rose-400/70" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-amber-400/70" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
+                          </div>
+                          <div>
+                            <div className="text-[11px] font-mono text-sky-400 uppercase tracking-wider">
+                              {project.category}
+                            </div>
+                            <div className="font-display font-bold text-lg text-white mt-1">
+                              {project.name}
+                            </div>
+                            <div className="text-xs text-slate-400 mt-0.5">{project.tagline}</div>
+                          </div>
+                        </div>
+                      )}
                       <span
-                        className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                        className={`absolute top-3 right-3 text-[10px] font-mono px-2.5 py-0.5 rounded-full backdrop-blur-md border shadow-sm ${
                           project.status === 'Production'
-                            ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20'
+                            ? 'bg-slate-950/75 text-emerald-300 border-emerald-400/30'
                             : project.status === 'Live Demo'
-                            ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20'
-                            : 'bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/20'
+                            ? 'bg-slate-950/75 text-sky-300 border-sky-400/30'
+                            : 'bg-slate-950/75 text-slate-200 border-slate-400/30'
                         }`}
                       >
                         {project.status}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-lg font-bold text-slate-950 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-                      {project.name}
-                    </h3>
-                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
-                      {project.tagline}
-                    </p>
-                    <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
-                      {project.summary}
-                    </p>
+                    <div className="p-5 pb-0">
+                      <span className="text-[11px] font-mono text-sky-700 dark:text-sky-400">
+                        {project.category}
+                      </span>
+                      <h3 className="font-display text-lg font-bold text-slate-950 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors mt-1">
+                        {project.name}
+                      </h3>
+                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                        {project.tagline}
+                      </p>
+                      <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+                        {project.summary}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-3.5">
+                  <div className="p-5 pt-4 mt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-3.5">
                     <div className="flex flex-wrap gap-1.5">
                       {project.stack.slice(0, 4).map((tech) => (
                         <span

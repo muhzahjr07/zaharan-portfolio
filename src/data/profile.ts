@@ -11,6 +11,7 @@ export interface Project {
   category: ProjectCategory;
   status: 'Production' | 'Live Demo' | 'Open Source';
   featured?: boolean;
+  screenshot?: string;
   stack: string[];
   summary: string;
   highlights: string[];
@@ -50,6 +51,7 @@ export const PROFILE = {
   roleLine: 'ITOps & Systems Engineer · Full-Stack & Android Developer · Automation & Brand Designer',
   bio: 'Systems-minded engineer and builder designing and shipping production software across Risk Technologies and Spillburg Holdings. I work end-to-end—bridging IT infrastructure, native desktop & Android utilities, zero-bloat enterprise web platforms, and automated data & media pipelines.',
   email: 'frm.zaharan.jr@gmail.com',
+  portrait: '/portrait.jpg',
   socials: {
     github: 'https://github.com/muhzahjr07',
     youtube: 'https://www.youtube.com/@risktechnologies',
@@ -98,6 +100,7 @@ export const PROJECTS: Project[] = [
     category: 'Enterprise & Trade',
     status: 'Production',
     featured: true,
+    screenshot: '/screenshots/spillburg-portal.jpg',
     stack: ['JavaScript', 'Python', 'SQLite3', 'PWA', 'RBAC'],
     summary:
       'Unified corporate hub for Spillburg Holdings integrating Operations Tracker, Customer File Register, Digitized Financial Archives, and Payroll into a resilient single-page PWA.',
@@ -117,6 +120,7 @@ export const PROJECTS: Project[] = [
     category: 'Enterprise & Trade',
     status: 'Production',
     featured: true,
+    screenshot: '/screenshots/slfbc.jpg',
     stack: ['PHP 8', 'MVC', 'Tailwind CSS', 'cPanel'],
     summary:
       'Official bilateral trade and foreign investment portal for the Sri Lanka–France Business Council, accredited under The Ceylon Chamber of Commerce and supported by the Embassy of France in Colombo.',
@@ -136,6 +140,7 @@ export const PROJECTS: Project[] = [
     category: 'Enterprise & Trade',
     status: 'Production',
     featured: true,
+    screenshot: '/screenshots/sp-logistics1.jpg',
     stack: ['PHP 8.2+', 'SQLite / MySQL PDO', 'RFQ Engine', 'Admin Console'],
     summary:
       'Enterprise multimodal freight forwarding platform, automated RFQ quotation engine, and administrative operations console built for Colombo maritime and air cargo logistics.',
@@ -174,6 +179,7 @@ export const PROJECTS: Project[] = [
     category: 'Systems & Native',
     status: 'Open Source',
     featured: true,
+    screenshot: '/screenshots/riskguard.jpg',
     stack: ['Rust', 'Flutter', 'DNS Filter', 'Browser Extension', 'Android'],
     summary:
       'Flagship Risk Technologies desktop and mobile content-control suite featuring DNS/app/keyword filtering, time-based usage schedules, uninstall protection, and anti-bypass Admin Mode.',
@@ -193,6 +199,7 @@ export const PROJECTS: Project[] = [
     category: 'Systems & Native',
     status: 'Open Source',
     featured: true,
+    screenshot: '/screenshots/networkoverlap.jpg',
     stack: ['Python', 'PySide6', 'Windows HUD', 'ICMP / Wi-Fi Telemetry'],
     summary:
       'Lightweight always-on-top Windows desktop overlay displaying real-time upload/download throughput, dual sparklines, ICMP latency, Wi-Fi signal strength, and active adapter telemetry.',
@@ -212,6 +219,7 @@ export const PROJECTS: Project[] = [
     category: 'Systems & Native',
     status: 'Open Source',
     featured: true,
+    screenshot: '/screenshots/calling-bell.jpg',
     stack: ['Kotlin', 'Jetpack Compose', 'UDP Broadcast', 'Firebase FCM'],
     summary:
       'Native Android app built with Kotlin and Jetpack Compose for instant household and office ringing over local Wi-Fi UDP with Firebase Cloud Messaging fallback and delivery confirmations.',
@@ -230,6 +238,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Android Accessibility Hardware Key Remapper',
     category: 'Systems & Native',
     status: 'Open Source',
+    screenshot: '/screenshots/volume-buttons-mapper.jpg',
     stack: ['Kotlin', 'Android Accessibility', 'Foreground Services'],
     summary:
       'Precision Android utility that remaps physical volume buttons across single, double, long press, and screen-off gestures to system toggles, media controls, and custom shortcuts.',
@@ -249,6 +258,7 @@ export const PROJECTS: Project[] = [
     category: 'Data & Automation',
     status: 'Live Demo',
     featured: true,
+    screenshot: '/screenshots/sentinel-2.jpg',
     stack: ['Python', 'Copernicus', 'Remote Sensing', 'Geospatial Web'],
     summary:
       'Geospatial mineral exploration toolkit for Sri Lanka combining Copernicus Sentinel-2 spectral indices, placer gravel modeling, and interactive high-resolution survey viewers.',
@@ -267,6 +277,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Direct-OOXML Statutory Document Automation',
     category: 'Data & Automation',
     status: 'Live Demo',
+    screenshot: '/screenshots/indemnity-form.jpg',
     stack: ['Python', 'Direct-OOXML', 'LegalTech', 'DOCX'],
     summary:
       'High-precision corporate legal automation engine that constructs statutory indemnity documents via direct OpenXML manipulation with zero formatting drift.',
@@ -285,6 +296,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Bilingual Waste Management & Circular Economy Dashboard',
     category: 'Data & Automation',
     status: 'Live Demo',
+    screenshot: '/screenshots/digitized-ocr-audit.jpg',
     stack: ['OCR Pipeline', 'Data Analytics', 'Bilingual Reporting', 'Web'],
     summary:
       'Digitized OCR extraction pipeline, bilingual analytical reports, and interactive dashboard tracking Attanagalla Pradeshiya Sabha waste, recycling, and compost production (2022–2026).',
@@ -303,6 +315,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Parametric Multi-Language 9:16 Video Generator',
     category: 'Data & Automation',
     status: 'Production',
+    screenshot: '/screenshots/typography-ad.jpg',
     stack: ['Python', 'Pillow', 'FFmpeg', 'ElevenLabs / TTS'],
     summary:
       'Parametric kinetic-typography motion graphics engine generating broadcast-sharp multi-language vertical reels (9:16) programmatically for Spillburg Holdings.',
@@ -321,6 +334,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Interactive AI Career Assistant MVP',
     category: 'Full-Stack',
     status: 'Live Demo',
+    screenshot: '/screenshots/jobsphere.jpg',
     stack: ['React', 'Vite', 'JavaScript', 'Lucide React'],
     summary:
       'Interactive AI career assistant MVP featuring job discovery workflows, application CRM tracking, AI interview coaching, skill roadmaps, and career autopilot simulators.',
@@ -339,6 +353,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Real-Time Live Bidding Mobile & Backend Platform',
     category: 'Full-Stack',
     status: 'Open Source',
+    screenshot: '/screenshots/lpl-auction.jpg',
     stack: ['Flutter', 'Dart', 'Node.js', 'Socket.io'],
     summary:
       'Real-time Lanka Premier League player auction platform combining a Socket.io Node.js server with a Flutter mobile client for live franchise bidding and auctioneer orchestration.',
@@ -357,6 +372,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Corporate Directory, vCards & 300 DPI Print Suite',
     category: 'Full-Stack',
     status: 'Production',
+    screenshot: '/screenshots/spillburg-brand-suite.jpg',
     stack: ['JavaScript', 'HTML2PDF', 'Figma', 'QR / vCard'],
     summary:
       'Executive digital hub, interactive vCard/QR identity cards, digital pitch decks, and 300 DPI print-ready corporate profiles across the Spillburg Group.',
@@ -375,6 +391,7 @@ export const PROJECTS: Project[] = [
     tagline: 'ASP.NET Core + React Distributed Commerce Systems',
     category: 'Full-Stack',
     status: 'Live Demo',
+    screenshot: '/screenshots/cozy-comfort-soc.jpg',
     stack: ['ASP.NET Core', 'C#', 'React', 'TypeScript', 'SOC'],
     summary:
       'Service-Oriented Computing supply-chain management and full-stack electronics commerce platforms coupling secure C# .NET Web APIs with modern React frontends.',

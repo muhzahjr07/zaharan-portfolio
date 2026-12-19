@@ -62,6 +62,16 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
 
         <div className="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+          {project.screenshot && (
+            <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 shadow-md">
+              <img
+                src={project.screenshot}
+                alt={`${project.name} screenshot`}
+                className="w-full aspect-16/10 object-cover object-top block"
+              />
+            </div>
+          )}
+
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{project.summary}</p>
 
           <div>
